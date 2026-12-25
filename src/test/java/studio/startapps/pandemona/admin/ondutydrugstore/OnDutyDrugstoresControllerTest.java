@@ -109,4 +109,34 @@ class OnDutyDrugstoresControllerTest extends AbstractControllerTest {
 
         verify(onDutyDrugstoresService).findAll(eq(params), any());
     }
+
+    @WithMockUser
+    @Test
+    void getSuggestionsWithKeywordShouldReturnOk() throws Exception {
+        given(onDutyDrugstoresService.getSuggestions("pharma", List.of(1L, 2L)))
+            .willReturn(List.of(
+                new DrugstorePreview(3, "Drugstore C", "some address", CityEnum.ANTANANARIVO)
+            ));
+
+        mockMvc.perform(
+            get("/api/onduty-drugstores/suggestions")
+                .param("q", "pharma")
+                .param("drugstoreIds", "1", "2")
+        ).andExpect(status().isOk())
+        .andExpect(content().json("[{'id': 3, 'name': 'Drugstore C', 'address': 'some address', 'city': 'ANTANANARIVO'}]"));
+
+        verify(onDutyDrugstoresService).getSuggestions("pharma", List.of(1L, 2L));
+    }
+
+    @WithMockUser
+    @Test
+    void getSuggestionsWithoutParamsShouldReturnOk() throws Exception {
+        given(onDutyDrugstoresService.getSuggestions("", null)).willReturn(List.of());
+
+        mockMvc.perform(get("/api/onduty-drugstores/suggestions"))
+            .andExpect(status().isOk())
+            .andExpect(content().json("[]"));
+
+        verify(onDutyDrugstoresService).getSuggestions("", null);
+    }
 }

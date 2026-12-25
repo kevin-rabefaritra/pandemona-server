@@ -5,6 +5,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import studio.startapps.pandemona.admin.drugstore.DrugstorePreview;
 import studio.startapps.pandemona.admin.ondutydrugstore.exception.OnDutyDrugstoresNotFoundException;
 import studio.startapps.pandemona.admin.ondutydrugstore.internal.OnDutyDrugstoresDetails;
 import studio.startapps.pandemona.admin.ondutydrugstore.internal.OnDutyDrugstoresPreview;
@@ -58,5 +59,12 @@ public class OnDutyDrugstoreController {
     @GetMapping(path = "/next-period")
     public List<LocalDate> getNextPeriod() {
         return onDutyDrugstoresService.getNextPeriod();
+    }
+
+    @GetMapping(path = "/suggestions")
+    public List<DrugstorePreview> getSuggestions(
+            @RequestParam(name = "q", required = false, defaultValue = "") String keyword,
+            @RequestParam(name = "drugstoreIds", required = false) List<Long> drugstoreIds) {
+        return onDutyDrugstoresService.getSuggestions(keyword, drugstoreIds);
     }
 }

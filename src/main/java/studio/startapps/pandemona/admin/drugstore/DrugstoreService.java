@@ -26,7 +26,7 @@ public class DrugstoreService {
         return this.drugstoreRepository.findAll(specification, pageable).map(DrugstorePreview::new);
     }
 
-    List<DrugstorePreview> findByKeyword(String keyword) {
+    public List<DrugstorePreview> findByKeyword(String keyword) {
         Pageable pageable = Pageable.ofSize(10);
 
         // 1. first find exact matches
