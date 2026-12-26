@@ -48,6 +48,9 @@ public class OnDutyDrugstores {
     @Column(name = "end_date")
     private LocalDate endDate;
 
+    @Column(name = "deleted")
+    private boolean deleted;
+
     @ManyToMany
     @JoinTable(
         name = "onduty_drugstores_drugstore",

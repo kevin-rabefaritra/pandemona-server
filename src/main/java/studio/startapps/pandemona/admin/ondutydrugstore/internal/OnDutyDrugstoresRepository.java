@@ -5,6 +5,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -24,4 +25,14 @@ public interface OnDutyDrugstoresRepository extends JpaRepository<OnDutyDrugstor
 
     @Query(value = "SELECT o FROM OnDutyDrugstores o WHERE o.endDate >= ?1")
     Page<OnDutyDrugstores> findAllByEndDateAfter(LocalDate localDate, Pageable pageable);
+
+    @Query("""
+        SELECT o FROM OnDutyDrugstores o
+        JOIN FETCH o.drugstores
+        WHERE o.deleted = false
+          AND o.startDate <= :today
+          AND o.endDate >= :since
+        """)
+    List<OnDutyDrugstores> findSuggestionCandidates(@Param("today") LocalDate today,
+                                                    @Param("since") LocalDate since);
 }
